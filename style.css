@@ -1,0 +1,97 @@
+/* Открытый урок: доказательство неравенств. A presentation for a classroom TV: light "notebook paper", one condition per slide, huge formulas.
+   The stage is a fixed 1920×1080 canvas scaled to the screen; nothing to click, only page turns. */
+:root{
+  --paper:#FAF7F0; --paper2:#F2EBDD; --ink:#1B2440; --ink2:#4A5373; --red:#B4432F; --red2:#D9624B; --blue:#2F5BD3; --line:rgba(27,36,64,.07);
+  --head:'Unbounded',system-ui,sans-serif; --text:'Golos Text',system-ui,sans-serif; --serif:'PT Serif',Georgia,serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  color-scheme:only light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--paper)}
+body{color:var(--ink);font-family:var(--text);-webkit-font-smoothing:antialiased;
+  /* notebook squares */
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:calc(var(--s,1) * 48px) calc(var(--s,1) * 48px);background-position:center center}
+body.idle{cursor:none}
+#field{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+
+.deck{position:fixed;inset:0;display:grid;place-items:center}
+.stage{position:relative;width:1920px;height:1080px;flex:none;transform:scale(var(--s,1));transform-origin:center center}
+
+/* ---------- slides ---------- */
+.slide{position:absolute;inset:0;padding:110px 140px;visibility:hidden;opacity:0;transition:opacity .35s ease,visibility 0s .35s}
+.slide.on{visibility:visible;opacity:1;transition:opacity .5s ease}
+/* entrance: every .a rises in with its own delay (--d) each time the slide opens */
+.a{opacity:0;transform:translateY(28px)}
+.slide.on .a{animation:rise .9s var(--ease) var(--d,0s) both}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+.eyebrow{font:700 30px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+h2{font:900 66px/1.05 var(--head);letter-spacing:-.02em;margin-top:22px;max-width:1500px}
+
+/* ---------- 1. cover ---------- */
+.cover{display:flex;flex-direction:column;justify-content:center}
+.cover .kicker{font:700 30px/1 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.cover h1{font:900 116px/1.02 var(--head);letter-spacing:-.035em;margin-top:44px}
+.cover .subtitle{font:italic 400 80px/1 var(--serif);color:var(--ink2);margin-top:40px}
+.cover .hint{position:absolute;left:140px;bottom:80px;font:500 24px/1 var(--text);color:rgba(27,36,64,.38)}
+.big-ge{position:absolute;right:120px;top:50%;width:330px;height:347px;margin-top:-173px;fill:none;stroke:var(--red);stroke-width:34;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.big-ge path{stroke-dasharray:1;stroke-dashoffset:1}
+.cover.on .big-ge .g1{animation:draw 1.3s var(--ease) .5s forwards}
+.cover.on .big-ge .g2{animation:draw .7s var(--ease) 1.5s forwards}
+.cover.on .big-ge{animation:floaty 7s ease-in-out 2.4s infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+
+/* ---------- 2. methods ---------- */
+.cards{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px}
+.cards li{position:relative;min-height:300px;padding:36px 40px 34px;background:#fff;border-radius:28px;box-shadow:0 1px 0 rgba(27,36,64,.06),0 18px 40px -18px rgba(27,36,64,.25);display:flex;flex-direction:column;gap:22px;overflow:hidden}
+.cards li::after{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--red);transform:scaleY(0);transform-origin:top;transition:transform .8s var(--ease)}
+.methods.on .cards li::after{transform:scaleY(1)}
+.cards b{font:900 48px/1 var(--head);color:var(--red)}
+.cards span{font:600 36px/1.22 var(--text)}
+.cards small{display:block;margin-top:8px;font:400 28px/1.25 var(--text);color:var(--ink2)}
+
+/* ---------- task slides ---------- */
+.task .num{position:absolute;right:110px;top:40px;font:900 300px/1 var(--head);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:3px rgba(180,67,47,.16);pointer-events:none}
+.task .txt{position:relative;height:100%;display:flex;flex-direction:column}
+.cond{font:500 54px/1.3 var(--text);margin-top:34px;max-width:1500px}
+.cond b{font-weight:700;color:var(--red)}
+.cond i,.note i{font-family:var(--serif);font-style:italic}
+.note{font:400 42px/1.3 var(--text);color:var(--ink2);margin-top:34px}
+.note b{font-weight:600;color:var(--ink)}
+.with-vis .cond{max-width:1060px}
+.with-vis .num{display:none}
+
+/* the formula: a big paper card; the formula is "written" left to right with a glowing pen */
+.formula{position:relative;margin-top:auto;margin-bottom:auto;align-self:stretch;min-height:290px;display:grid;place-items:center;padding:40px 70px;background:rgba(255,255,255,.82);border-radius:36px;box-shadow:0 1px 0 rgba(27,36,64,.06),0 30px 60px -30px rgba(27,36,64,.35);opacity:0;transform:translateY(30px) scale(.98)}
+.with-vis .formula{margin-top:auto;margin-bottom:0}
+.slide.on .formula{animation:rise .8s var(--ease) .45s both}
+.formula .wrap{position:relative;display:inline-block}
+.formula .w{display:inline-block;white-space:nowrap;clip-path:inset(-20% 100% -20% 0)}
+.slide.on .formula .w{animation:write 1.5s cubic-bezier(.45,.05,.35,1) 1s forwards}
+@keyframes write{to{clip-path:inset(-20% -2% -20% 0)}}
+.formula .pen{position:absolute;top:50%;left:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,rgba(217,98,75,.9) 40%,rgba(217,98,75,0) 72%);opacity:0;pointer-events:none}
+.slide.on .formula .pen{animation:pen 1.5s cubic-bezier(.45,.05,.35,1) 1s forwards}
+@keyframes pen{0%{left:0;opacity:0}8%{opacity:1}88%{opacity:1}100%{left:100%;opacity:0}}
+.formula .katex{font-size:var(--fs,124px);color:var(--ink)}
+.formula.xl .katex{font-size:var(--fs,150px)}
+/* the inequality sign lights up once it's written */
+.formula .rel{display:inline-block;color:var(--ink);transition:color .4s}
+.slide.on .formula .rel{animation:rel .9s var(--ease) 2.4s both}
+@keyframes rel{0%{color:var(--ink);transform:scale(1)}45%{color:var(--red2);transform:scale(1.28)}100%{color:var(--red);transform:scale(1)}}
+
+/* illustrations: quiet, slowly moving, top-right next to the condition */
+.vis{position:absolute;right:120px;top:70px;width:640px;height:440px;opacity:0}
+.slide.on .vis{animation:fadein 1.2s ease .6s forwards}
+@keyframes fadein{to{opacity:1}}
+.vis canvas{width:100%;height:100%;display:block}
+
+@media (prefers-reduced-motion:reduce){
+  .slide.on .a,.slide.on .formula,.slide.on .vis{animation:none;opacity:1;transform:none}
+  .formula .w{clip-path:none}.slide.on .formula .w,.slide.on .formula .pen{animation:none}
+  .slide.on .formula .rel{animation:none;color:var(--red)}
+  .big-ge path{stroke-dashoffset:0}.cover.on .big-ge,.cover.on .big-ge path{animation:none}
+}
+
+.formula .katex-html{white-space:nowrap}
