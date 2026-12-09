@@ -40,7 +40,6 @@ h2{font:900 66px/1.05 var(--head);letter-spacing:-.02em;margin-top:22px;max-widt
 .big-ge path{stroke-dasharray:1;stroke-dashoffset:1}
 .cover.on .big-ge .g1{animation:draw 1.3s var(--ease) .5s forwards}
 .cover.on .big-ge .g2{animation:draw .7s var(--ease) 1.5s forwards}
-.cover.on .big-ge{animation:floaty 7s ease-in-out 2.4s infinite}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
 
@@ -96,3 +95,26 @@ h2{font:900 66px/1.05 var(--head);letter-spacing:-.02em;margin-top:22px;max-widt
 }
 
 .formula .katex-html{white-space:nowrap}
+
+/* ---------- reference inequalities ---------- */
+.refs{padding-top:80px;padding-bottom:70px}
+.ops{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:34px}
+.ops li{display:flex;gap:30px;align-items:center;min-height:150px;padding:22px 40px;background:#fff;border-radius:28px;box-shadow:0 1px 0 rgba(27,36,64,.06),0 18px 40px -18px rgba(27,36,64,.25)}
+.ops li.wide{grid-column:1/-1}
+.ops b{font:900 48px/1 var(--head);color:var(--red);flex:none;width:44px}
+.ops div{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ops p{font:500 28px/1.25 var(--text);color:var(--ink2)}
+.ops .tex .katex{font-size:50px;color:var(--ink)}
+.ops .katex-html{white-space:nowrap}
+.ops .wide div{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:80px;row-gap:10px}
+.ops .wide p{flex-basis:100%}
+.ops .tex.sub .katex{font-size:40px;color:var(--ink2)}
+.ops .rel{color:var(--red)}
+
+/* ---------- summary ---------- */
+.summary{display:flex;flex-direction:column}
+.qs{list-style:none;display:flex;flex-direction:column;gap:26px;margin-top:56px}
+.qs li{display:flex;align-items:center;gap:36px;padding:30px 44px;background:#fff;border-radius:28px;box-shadow:0 1px 0 rgba(27,36,64,.06),0 18px 40px -18px rgba(27,36,64,.25)}
+.qs b{font:900 64px/1 var(--head);color:var(--red);flex:none}
+.qs span{font:600 46px/1.25 var(--text)}
+.thanks{margin-top:auto;font:italic 400 76px/1 var(--serif);color:var(--red)}

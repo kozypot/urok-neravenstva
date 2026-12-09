@@ -145,9 +145,9 @@
     axes(g, o, W, H, 'x', 'y');
     g.save(); g.beginPath(); g.rect(0, 30, W, o.y0 - 28); g.clip();
     const fact = n => n < 2 ? 1 : n * fact(n - 1), T = (n, x) => { let s = 0; for (let k = 0; k <= n; k++) s += Math.pow(x, k) / fact(k); return s; };
-    const step = Math.max(0, Math.floor((age - 1600) / 1500)), N = step % 7;
+    const step = Math.max(0, Math.min(6, Math.floor((age - 1600) / 1500))), N = step;   // stops at n = 6
     for (let n = 0; n < N; n++) curve(g, x => T(n, x), 0, XM, sx, sy, 1, 'rgba(47,91,211,.18)', 3);
-    if (age > 1600) curve(g, x => T(N, x), 0, XM, sx, sy, ease(((age - 1600) % 1500) / 700), BLUE, 4.5);
+    if (age > 1600) curve(g, x => T(N, x), 0, XM, sx, sy, ease((age - 1600 - step * 1500) / 700), BLUE, 4.5);
     curve(g, Math.exp, 0, XM, sx, sy, ease((age - 500) / 1200), RED, 6);
     g.restore();
     g.font = font(38); g.textAlign = 'left'; g.fillStyle = RED; g.globalAlpha = ease((age - 1500) / 400);
@@ -200,7 +200,7 @@
     $$('canvas[data-vis]', s).forEach(c => {
       const g = c.getContext('2d'), k = c._k || 1, W = c.width / k, H = c.height / k;
       g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, W, H);
-      DRAW[c.dataset.vis](g, W, H, reduce ? 0 : t, age, c.dataset.faces);
+      DRAW[c.dataset.vis](g, W, H, 0, age, c.dataset.faces);   // t = 0: pictures stay still once drawn
     });
     drawField(t);
     requestAnimationFrame(frame);

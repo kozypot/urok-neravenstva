@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Golos+Text:wght@400;500;600&family=PT+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A1024'/%3E%3Cpath d='M18 16l28 12-28 12M18 50h28' fill='none' stroke='%23FFB547' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -46,6 +46,19 @@
       <li class="a" style="--d:.9s"><b>04</b><span>Метод использования свойств функций, входящих в&nbsp;условие</span></li>
       <li class="a" style="--d:1.05s"><b>05</b><span>Сведение неравенства с&nbsp;помощью равносильных преобразований к&nbsp;очевидному</span></li>
       <li class="a" style="--d:1.2s"><b>06</b><span>Метод через математическую индукцию</span></li>
+    </ol>
+  </section>
+
+  <!-- 3. reference inequalities -->
+  <section class="slide refs" data-title="Опорные неравенства">
+    <p class="eyebrow a" style="--d:.1s">Пригодятся в задачах</p>
+    <h2 class="a" style="--d:.2s">Опорные неравенства</h2>
+    <ol class="ops">
+      <li class="a" style="--d:.45s"><b>1</b><div><p>Сумма взаимно обратных положительных чисел не меньше двух</p><span class="tex" data-tex="a+\dfrac{1}{a}\;\REL{\ge}\;2,\quad a>0"></span></div></li>
+      <li class="a" style="--d:.6s"><b>2</b><div><span class="tex" data-tex="a^{2}+b^{2}\;\REL{\ge}\;2ab"></span></div></li>
+      <li class="a wide" style="--d:.75s"><b>3</b><div><p>Неравенство Коши</p><span class="tex" data-tex="\sqrt[n]{a_{1}a_{2}\ldots a_{n}}\;\REL{\le}\;\dfrac{a_{1}+a_{2}+\ldots+a_{n}}{n},\quad a_{i}\ge0"></span><span class="tex sub" data-tex="\text{частный случай: }\;\dfrac{x+y}{2}\;\REL{\ge}\;\sqrt{xy},\quad x\ge0,\ y\ge0"></span></div></li>
+      <li class="a" style="--d:.9s"><b>4</b><div><p>Неравенство «трёх квадратов»</p><span class="tex" data-tex="a^{2}+b^{2}+c^{2}\;\REL{\ge}\;ab+ac+bc"></span></div></li>
+      <li class="a" style="--d:1.05s"><b>5</b><div><span class="tex" data-tex="-1\REL{\le}\sin\alpha\REL{\le}1"></span><span class="tex" data-tex="-1\REL{\le}\cos\alpha\REL{\le}1"></span></div></li>
     </ol>
   </section>
 
@@ -127,11 +140,23 @@
     <div class="vis"><canvas data-vis="circle"></canvas></div>
   </section>
 
+  <!-- summary -->
+  <section class="slide summary" data-title="Итоги">
+    <p class="eyebrow a" style="--d:.1s">Итог урока</p>
+    <h2 class="a" style="--d:.2s">Подведём итоги</h2>
+    <ol class="qs">
+      <li class="a" style="--d:.5s"><b>?</b><span>Какие методы доказательства мы сегодня применили?</span></li>
+      <li class="a" style="--d:.7s"><b>?</b><span>Какие опорные неравенства пригодились?</span></li>
+      <li class="a" style="--d:.9s"><b>?</b><span>Какой метод показался самым удобным и&nbsp;почему?</span></li>
+    </ol>
+    <p class="thanks a" style="--d:1.4s">Спасибо за урок!</p>
+  </section>
+
 </div>
 </main>
 
 
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-<script src="main.js?v=1"></script>
+<script src="main.js?v=2"></script>
 </body>
 </html>
