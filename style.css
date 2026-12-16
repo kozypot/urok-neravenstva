@@ -116,5 +116,21 @@ h2{font:900 66px/1.05 var(--head);letter-spacing:-.02em;margin-top:22px;max-widt
 .qs{list-style:none;display:flex;flex-direction:column;gap:26px;margin-top:56px}
 .qs li{display:flex;align-items:center;gap:36px;padding:30px 44px;background:#fff;border-radius:28px;box-shadow:0 1px 0 rgba(27,36,64,.06),0 18px 40px -18px rgba(27,36,64,.25)}
 .qs b{font:900 64px/1 var(--head);color:var(--red);flex:none}
-.qs span{font:600 46px/1.25 var(--text)}
+.qs li>span{font:600 46px/1.25 var(--text)}
 .thanks{margin-top:auto;font:italic 400 76px/1 var(--serif);color:var(--red)}
+
+/* ---------- method 3 in three steps, trigonometry, parameter ---------- */
+.steps{display:flex;flex-direction:column}
+.steps .qs .tex{display:block;margin-top:14px}
+.steps .qs .tex .katex{font-size:60px}
+.steps .qs b{width:56px}
+.steps .rel{color:var(--red)}
+.lead{font:500 46px/1.35 var(--text);margin-top:34px;max-width:1560px}
+.ids{list-style:none;display:flex;flex-direction:column;gap:28px;margin-top:44px}
+.ids li{padding:30px 48px;background:#fff;border-radius:28px;box-shadow:0 1px 0 rgba(27,36,64,.06),0 18px 40px -18px rgba(27,36,64,.25)}
+.ids .katex{font-size:62px}.ids .katex-html{white-space:nowrap}
+.ids p{font:500 32px/1.2 var(--text);color:var(--ink2);margin-top:16px}
+.ids i{font-family:var(--serif)}
+.trig .note{margin-top:auto}
+.formula.ln .katex{font-size:var(--fs,92px)}
+.cond .tex .katex{font-size:54px}

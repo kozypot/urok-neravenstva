@@ -152,7 +152,6 @@
     g.restore();
     g.font = font(38); g.textAlign = 'left'; g.fillStyle = RED; g.globalAlpha = ease((age - 1500) / 400);
     { const X = sx(1.62), Y = sy(Math.exp(2.32)) + 4, w = g.measureText('y = e').width; g.fillText('y = e', X, Y); g.font = font(26); g.fillText('x', X + w + 2, Y - 14); }
-    if (age > 1600) { g.fillStyle = BLUE; g.font = font(36); g.fillText('n = ' + N, o.x0 + 40, 56); }
     g.globalAlpha = 1;
   }
 

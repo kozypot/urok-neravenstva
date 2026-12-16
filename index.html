@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Golos+Text:wght@400;500;600&family=PT+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A1024'/%3E%3Cpath d='M18 16l28 12-28 12M18 50h28' fill='none' stroke='%23FFB547' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -23,7 +23,7 @@
 <main class="deck" aria-live="polite">
 <div class="stage" id="stage">
 
-  <!-- 1. title -->
+<!-- 1 -->
   <section class="slide cover" data-title="Титул">
     <svg class="big-ge" viewBox="0 0 400 420" aria-hidden="true">
       <path class="g1" d="M70 60 L330 170 L70 280" pathLength="1"/>
@@ -35,7 +35,20 @@
     <p class="hint a" style="--d:2.2s">→ / пробел — дальше · F — весь экран</p>
   </section>
 
-  <!-- 2. methods -->
+  <!-- 2 -->
+  <section class="slide refs" data-title="Опорные неравенства">
+    <p class="eyebrow a" style="--d:.1s">Пригодятся в задачах</p>
+    <h2 class="a" style="--d:.2s">Опорные неравенства</h2>
+    <ol class="ops">
+      <li class="a" style="--d:.45s"><b>1</b><div><p>Сумма взаимно обратных положительных чисел не меньше двух</p><span class="tex" data-tex="a+\dfrac{1}{a}\;\REL{\ge}\;2,\quad a>0"></span></div></li>
+      <li class="a" style="--d:.6s"><b>2</b><div><span class="tex" data-tex="a^{2}+b^{2}\;\REL{\ge}\;2ab"></span></div></li>
+      <li class="a wide" style="--d:.75s"><b>3</b><div><p>Неравенство Коши</p><span class="tex" data-tex="\sqrt[n]{a_{1}a_{2}\ldots a_{n}}\;\REL{\le}\;\dfrac{a_{1}+a_{2}+\ldots+a_{n}}{n},\quad a_{i}\ge0"></span><span class="tex sub" data-tex="\text{частный случай: }\;\dfrac{x+y}{2}\;\REL{\ge}\;\sqrt{xy},\quad x\ge0,\ y\ge0"></span></div></li>
+      <li class="a" style="--d:.9s"><b>4</b><div><p>Неравенство «трёх квадратов»</p><span class="tex" data-tex="a^{2}+b^{2}+c^{2}\;\REL{\ge}\;ab+ac+bc"></span></div></li>
+      <li class="a" style="--d:1.05s"><b>5</b><div><span class="tex" data-tex="-1\REL{\le}\sin\alpha\REL{\le}1"></span><span class="tex" data-tex="-1\REL{\le}\cos\alpha\REL{\le}1"></span></div></li>
+    </ol>
+  </section>
+
+  <!-- 3 -->
   <section class="slide methods" data-title="Методы">
     <p class="eyebrow a" style="--d:.1s">Перед задачами</p>
     <h2 class="a" style="--d:.2s">Методы доказательства неравенств</h2>
@@ -49,35 +62,83 @@
     </ol>
   </section>
 
-  <!-- 3. reference inequalities -->
-  <section class="slide refs" data-title="Опорные неравенства">
-    <p class="eyebrow a" style="--d:.1s">Пригодятся в задачах</p>
-    <h2 class="a" style="--d:.2s">Опорные неравенства</h2>
-    <ol class="ops">
-      <li class="a" style="--d:.45s"><b>1</b><div><p>Сумма взаимно обратных положительных чисел не меньше двух</p><span class="tex" data-tex="a+\dfrac{1}{a}\;\REL{\ge}\;2,\quad a>0"></span></div></li>
-      <li class="a" style="--d:.6s"><b>2</b><div><span class="tex" data-tex="a^{2}+b^{2}\;\REL{\ge}\;2ab"></span></div></li>
-      <li class="a wide" style="--d:.75s"><b>3</b><div><p>Неравенство Коши</p><span class="tex" data-tex="\sqrt[n]{a_{1}a_{2}\ldots a_{n}}\;\REL{\le}\;\dfrac{a_{1}+a_{2}+\ldots+a_{n}}{n},\quad a_{i}\ge0"></span><span class="tex sub" data-tex="\text{частный случай: }\;\dfrac{x+y}{2}\;\REL{\ge}\;\sqrt{xy},\quad x\ge0,\ y\ge0"></span></div></li>
-      <li class="a" style="--d:.9s"><b>4</b><div><p>Неравенство «трёх квадратов»</p><span class="tex" data-tex="a^{2}+b^{2}+c^{2}\;\REL{\ge}\;ab+ac+bc"></span></div></li>
-      <li class="a" style="--d:1.05s"><b>5</b><div><span class="tex" data-tex="-1\REL{\le}\sin\alpha\REL{\le}1"></span><span class="tex" data-tex="-1\REL{\le}\cos\alpha\REL{\le}1"></span></div></li>
+  <!-- 4 -->
+  <section class="slide task" data-title="Метод 1">
+    <div class="txt">
+      <p class="eyebrow a" style="--d:.1s">Метод 1 · Оценка знака разности</p>
+      <p class="cond a" style="--d:.25s"><b>Доказать</b>, что при <i>x</i>&nbsp;≥&nbsp;0, <i>y</i>&nbsp;≥&nbsp;0</p>
+      <div class="formula xl" data-tex="\dfrac{x+y}{2}\;\REL{\ge}\;\sqrt{xy}"></div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide task" data-title="Метод 2">
+    <div class="txt">
+      <p class="eyebrow a" style="--d:.1s">Метод 2 · Синтетический</p>
+      <p class="cond a" style="--d:.25s"><b>Доказать</b>, что при <i>a</i>&nbsp;≥&nbsp;0, <i>b</i>&nbsp;≥&nbsp;0, <i>c</i>&nbsp;≥&nbsp;0, <i>d</i>&nbsp;≥&nbsp;0</p>
+      <div class="formula xl" data-tex="\dfrac{a+b+c+d}{4}\;\REL{\ge}\;\sqrt[4]{abcd}"></div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide steps" data-title="Метод 3">
+    <p class="eyebrow a" style="--d:.1s">Метод 3</p>
+    <h2 class="a" style="--d:.2s">Метод от&nbsp;противного</h2>
+    <ol class="qs">
+      <li class="a" style="--d:.5s"><b>1</b><span>Нужно доказать истинность неравенства<span class="tex" data-tex="f(x;\,y;\,z)\;\REL{>}\;g(x;\,y;\,z)"></span></span></li>
+      <li class="a" style="--d:.8s"><b>2</b><span>Предполагаем противное: хотя&nbsp;бы для одного набора переменных<span class="tex" data-tex="f(x;\,y;\,z)\;\REL{\le}\;g(x;\,y;\,z)"></span></span></li>
+      <li class="a" style="--d:1.1s"><b>3</b><span>Если после преобразований получается ложное неравенство, то&nbsp;предположение неверно, а&nbsp;исходное неравенство верно</span></li>
     </ol>
   </section>
 
-  <!-- 4. task 1 -->
-  <section class="slide task with-vis" data-title="Задача 1">
+  <!-- 7 -->
+  <section class="slide task" data-title="Задача 1">
     <span class="num" aria-hidden="true">01</span>
     <div class="txt">
       <p class="eyebrow a" style="--d:.1s">Задача 1</p>
+      <p class="cond a" style="--d:.25s"><b>Доказать</b>, что при <i>a</i>&nbsp;≥&nbsp;0, <i>b</i>&nbsp;≥&nbsp;0, <i>c</i>&nbsp;≥&nbsp;0, <i>d</i>&nbsp;≥&nbsp;0</p>
+      <div class="formula xl" data-tex="\sqrt{(a+c)(b+d)}\;\REL{\ge}\;\sqrt{ab}+\sqrt{cd}"></div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide task with-vis" data-title="Задача 2">
+    <span class="num" aria-hidden="true">02</span>
+    <div class="txt">
+      <p class="eyebrow a" style="--d:.1s">Задача 2</p>
+      <p class="cond a" style="--d:.25s"><b>Доказать</b>, что для любых <i>α</i> и <i>β</i></p>
+      <div class="formula" data-tex="\cos(\alpha+\beta)\cdot\cos(\alpha-\beta)\;\REL{\le}\;\cos^{2}\alpha"></div>
+    </div>
+    <div class="vis"><canvas data-vis="circle"></canvas></div>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide steps trig" data-title="Тригонометрия">
+    <p class="eyebrow a" style="--d:.1s">Универсальность тригонометрии велика</p>
+    <p class="lead a" style="--d:.25s">Тригонометрические неравенства никогда не&nbsp;выйдут из&nbsp;моды и&nbsp;соединяют пласты школьной и&nbsp;высшей математики.</p>
+    <ol class="ids">
+      <li class="a" style="--d:.6s"><span class="tex" data-tex="\operatorname{ctg}\dfrac{A}{2}+\operatorname{ctg}\dfrac{B}{2}+\operatorname{ctg}\dfrac{C}{2}=\operatorname{ctg}\dfrac{A}{2}\cdot \operatorname{ctg}\dfrac{B}{2}\cdot \operatorname{ctg}\dfrac{C}{2}"></span><p>формула Герона</p></li>
+      <li class="a" style="--d:.9s"><span class="tex" data-tex="\operatorname{tg}\dfrac{A}{2}\cdot \operatorname{tg}\dfrac{B}{2}+\operatorname{tg}\dfrac{B}{2}\cdot \operatorname{tg}\dfrac{C}{2}+\operatorname{tg}\dfrac{A}{2}\cdot \operatorname{tg}\dfrac{C}{2}=1"></span><p>формула <i>S</i> = <i>p</i>·<i>r</i></p></li>
+    </ol>
+    <p class="note a" style="--d:1.2s"><i>A</i>, <i>B</i>, <i>C</i> — углы треугольника</p>
+  </section>
+
+  <!-- 10 -->
+  <section class="slide task with-vis" data-title="Задача 3">
+    <span class="num" aria-hidden="true">03</span>
+    <div class="txt">
+      <p class="eyebrow a" style="--d:.1s">Задача 3</p>
       <p class="cond a" style="--d:.25s"><b>Доказать</b>, что в прямоугольном параллелепипеде удвоенный квадрат диагонали не меньше площади полной поверхности:</p>
       <div class="formula" data-tex="2d^{2}\;\REL{\ge}\;S_{\text{п}}"></div>
     </div>
     <div class="vis"><canvas data-vis="box" data-faces="1"></canvas></div>
   </section>
 
-  <!-- 5. task 2 -->
-  <section class="slide task with-vis" data-title="Задача 2">
-    <span class="num" aria-hidden="true">02</span>
+  <!-- 11 -->
+  <section class="slide task with-vis" data-title="Задача 4">
+    <span class="num" aria-hidden="true">04</span>
     <div class="txt">
-      <p class="eyebrow a" style="--d:.1s">Задача 2</p>
+      <p class="eyebrow a" style="--d:.1s">Задача 4</p>
       <p class="cond a" style="--d:.25s"><b>Доказать</b>, что для прямоугольного параллелепипеда выполняется неравенство</p>
       <div class="formula" data-tex="d^{2}\;\REL{\ge}\;\sqrt{V}\,\left(\sqrt{a}+\sqrt{b}+\sqrt{c}\right)"></div>
       <p class="note a" style="--d:2.1s">где <i>d</i> — диагональ, <i>a</i>, <i>b</i>, <i>c</i> — измерения, <i>V</i> — объём</p>
@@ -85,7 +146,7 @@
     <div class="vis"><canvas data-vis="box"></canvas></div>
   </section>
 
-  <!-- 6. theorem -->
+  <!-- 12 -->
   <section class="slide task with-vis" data-title="Теорема">
     <span class="num" aria-hidden="true">eˣ</span>
     <div class="txt">
@@ -98,49 +159,37 @@
     </div>
   </section>
 
-  <!-- 7. task 3 -->
-  <section class="slide task with-vis" data-title="Задача 3">
-    <span class="num" aria-hidden="true">03</span>
+  <!-- 13 -->
+  <section class="slide task" data-title="Логарифмическая функция">
     <div class="txt">
-      <p class="eyebrow a" style="--d:.1s">Задача 3</p>
+      <p class="eyebrow a" style="--d:.1s">Логарифмическая функция</p>
+      <p class="cond a" style="--d:.25s">При <i>x</i>&nbsp;≥&nbsp;0 и натуральном <i>k</i></p>
+      <div class="formula ln" data-tex="\begin{aligned}\ln(1+x)\;&\REL{\ge}\;x-\dfrac{x^{2}}{2}+\dfrac{x^{3}}{3}-\ldots-\dfrac{x^{2k}}{2k}\\[.5em]\ln(1+x)\;&\REL{\le}\;x-\dfrac{x^{2}}{2}+\dfrac{x^{3}}{3}-\ldots+\dfrac{x^{2k+1}}{2k+1}\end{aligned}"></div>
+      <p class="note a" style="--d:2.1s">Эти неравенства позволяют находить приближённые значения.</p>
+    </div>
+  </section>
+
+  <!-- 14 -->
+  <section class="slide task" data-title="Задача 5">
+    <div class="txt">
+      <p class="eyebrow a" style="--d:.1s">Задача 5 · с&nbsp;параметром</p>
+      <p class="cond a" style="--d:.25s"><b>Найти</b> все значения <i>a</i>, при которых неравенство верно для&nbsp;всех <i>x</i> из&nbsp;отрезка&nbsp;<span class="tex" data-tex="\left[-2\pi;\,-\dfrac{7\pi}{6}\right]"></span></p>
+      <div class="formula" data-tex="\dfrac{a-(a^{2}-2a-3)\sin x+4}{1{,}5+0{,}5\cos 2x+a^{2}}\;\REL{<}\;1"></div>
+    </div>
+  </section>
+
+  <!-- 15 -->
+  <section class="slide task with-vis" data-title="Задача 6">
+    <span class="num" aria-hidden="true">06</span>
+    <div class="txt">
+      <p class="eyebrow a" style="--d:.1s">Задача 6</p>
       <p class="cond a" style="--d:.25s"><b>Доказать</b>, что</p>
       <div class="formula xl" data-tex="\log_{7}8\;\REL{<}\;\log_{6}7"></div>
     </div>
     <div class="vis"><canvas data-vis="log"></canvas></div>
   </section>
 
-  <!-- 8. task 4 -->
-  <section class="slide task" data-title="Задача 4">
-    <span class="num" aria-hidden="true">04</span>
-    <div class="txt">
-      <p class="eyebrow a" style="--d:.1s">Задача 4</p>
-      <p class="cond a" style="--d:.25s"><b>Доказать</b>, что при <i>a</i>&nbsp;&gt;&nbsp;0 и <i>b</i>&nbsp;&gt;&nbsp;0</p>
-      <div class="formula xl" data-tex="\left(\dfrac{a+b}{2}\right)^{7}\;\REL{\le}\;\dfrac{a^{7}+b^{7}}{2}"></div>
-    </div>
-  </section>
-
-  <!-- 9. task 5 -->
-  <section class="slide task" data-title="Задача 5">
-    <span class="num" aria-hidden="true">05</span>
-    <div class="txt">
-      <p class="eyebrow a" style="--d:.1s">Задача 5</p>
-      <p class="cond a" style="--d:.25s"><b>Доказать</b>, что при <i>a</i>&nbsp;≥&nbsp;0, <i>b</i>&nbsp;≥&nbsp;0, <i>c</i>&nbsp;≥&nbsp;0, <i>d</i>&nbsp;≥&nbsp;0</p>
-      <div class="formula xl" data-tex="\sqrt{(a+c)(b+d)}\;\REL{\ge}\;\sqrt{ab}+\sqrt{cd}"></div>
-    </div>
-  </section>
-
-  <!-- 10. task 6 -->
-  <section class="slide task with-vis" data-title="Задача 6">
-    <span class="num" aria-hidden="true">06</span>
-    <div class="txt">
-      <p class="eyebrow a" style="--d:.1s">Задача 6</p>
-      <p class="cond a" style="--d:.25s"><b>Доказать</b>, что для любых <i>α</i> и <i>β</i></p>
-      <div class="formula" data-tex="\cos(\alpha+\beta)\cdot\cos(\alpha-\beta)\;\REL{\le}\;\cos^{2}\alpha"></div>
-    </div>
-    <div class="vis"><canvas data-vis="circle"></canvas></div>
-  </section>
-
-  <!-- summary -->
+  <!-- 16 -->
   <section class="slide summary" data-title="Итоги">
     <p class="eyebrow a" style="--d:.1s">Итог урока</p>
     <h2 class="a" style="--d:.2s">Подведём итоги</h2>
@@ -157,6 +206,6 @@
 
 
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-<script src="main.js?v=2"></script>
+<script src="main.js?v=3"></script>
 </body>
 </html>
