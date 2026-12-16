@@ -128,5 +128,10 @@ h2{font:900 66px/1.05 var(--head);letter-spacing:-.02em;margin-top:22px;max-widt
 .ids p{font:500 32px/1.2 var(--text);color:var(--ink2);margin-top:16px}
 .ids i{font-family:var(--serif)}
 .trig .note{margin-top:auto}
-.formula.ln .katex{font-size:var(--fs,92px)}
 .cond .tex .katex{font-size:54px}
+.induction .ids li{padding:30px 40px}
+.induction .ids p{margin:0 0 18px;font-size:36px}
+.induction .ids{margin-left:-40px;margin-right:-40px}
+.induction .ids .katex{font-size:54px}
+.ids .rel{color:var(--red)}
+.induction .note{margin-top:auto}
